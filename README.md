@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Pondavo website
 
-## Getting Started
+Landing page for Pondavo, built with Next.js 16 (App Router) and Tailwind CSS v4.
+The site is a fully static export (`out/`) served by Cloudflare Workers static assets.
 
-First, run the development server:
+## Develop
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Project structure
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+app/(marketing)/page.tsx       route: composes landing sections only
+components/ui/                 framework-agnostic primitives (no next/* imports)
+components/mockups/            phone mockups (no next/* imports)
+components/layout/             Navbar, Footer, Logo
+components/sections/landing/   one file per landing section
+lib/content/landing.ts         all copy and data
+styles/tokens.css              design tokens (@theme)
+public/assets/                 assets exported from Figma
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+`components/ui`, `components/mockups`, `lib` and `styles` are kept free of Next.js APIs
+so they can be reused by a future desktop app.
 
-## Learn More
+## Deploy to Cloudflare
 
-To learn more about Next.js, take a look at the following resources:
+`npm run build` writes the static site to `out/`. `wrangler.jsonc` serves that folder as
+an assets-only Worker (no server code). `public/_headers` sets cache and security headers.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Preview locally on the Workers runtime:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm run preview    # next build && wrangler dev  ->  http://localhost:8787
+```
 
-## Deploy on Vercel
+Deploy from your machine (needs `npx wrangler login` once):
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+npm run deploy     # next build && wrangler deploy
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Or connect the GitHub repository in the Cloudflare dashboard
+(Workers & Pages > Create > Import a repository) with:
+
+| Setting          | Value                 |
+| ---------------- | --------------------- |
+| Build command    | `npm run build`       |
+| Deploy command   | `npx wrangler deploy` |
+| Production branch| `main`                |
+
+Static export limits: no server actions, route handlers, rewrites, redirects, headers in
+`next.config`, image optimization, or Cache Components. Move to a server adapter
+(for example `@opennextjs/cloudflare`) if those are ever needed.
