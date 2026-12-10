@@ -15,6 +15,7 @@ export function Waitlist() {
     <section id="waitlist" aria-labelledby="waitlist-title" className="min-h-[844px] lg:min-h-[900px]">
       <Container className="pt-24 pb-12 lg:pt-30 lg:pb-18">
         <h2
+          data-aos="fade-up"
           id="waitlist-title"
           className="max-w-[1100px] text-heading-lg font-bold lg:text-[56px] lg:leading-[1.1] lg:tracking-[-1.12px]"
         >
@@ -23,6 +24,8 @@ export function Waitlist() {
         </h2>
 
         <form
+          data-aos="fade-up"
+          data-aos-delay="100"
           onSubmit={handleSubmit}
           className="mt-8 flex flex-col gap-2.5 lg:mt-14 lg:flex-row lg:items-center lg:gap-2 lg:rounded-pill lg:bg-surface-subtle lg:p-2"
         >
@@ -52,9 +55,11 @@ export function Waitlist() {
         </p>
 
         <ul className="mt-7 grid grid-cols-5 gap-2.5 lg:mt-14 lg:grid-cols-10 lg:gap-4">
-          {categories.map((c) => (
+          {categories.map((c, index) => (
             <li
               key={c.id}
+              data-aos="zoom-in"
+              data-aos-delay={index * 50}
               className="flex h-15 items-center justify-center rounded-2xl bg-surface-subtle lg:h-28 lg:rounded-tile"
             >
               <IconCircle bgClass={c.bgClass} glyphs={c.glyphs} className="size-8 lg:size-14" />

@@ -11,12 +11,14 @@
     "cf-typegen": "wrangler types"
   },
   "dependencies": {
+    "aos": "2.3.4",
     "next": "16.5.1",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
+    "@types/aos": "^3.0.8",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",

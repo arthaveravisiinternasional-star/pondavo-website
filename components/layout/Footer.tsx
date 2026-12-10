@@ -7,7 +7,11 @@ import { cn } from "@/lib/utils";
 export function Footer() {
   const [product, contact, legal] = footer.columns;
   return (
-    <footer className="relative h-[460px] overflow-hidden bg-ink text-on-brand lg:h-[520px]">
+    <footer
+      // Height = content area + visible slice of the wordmark. The wordmark scales with the
+      // viewport (Figma: 390 mobile / 1440 desktop frames), so the footer grows with it.
+      className="relative h-[max(460px,calc(410px+12.82vw))] overflow-hidden bg-ink text-on-brand lg:h-[max(520px,calc(363.85px+10.843vw))]"
+    >
       <Container className="pt-14 lg:pt-22">
         <div className="lg:flex">
           <div className="flex flex-col gap-3 lg:flex-1">
@@ -35,13 +39,15 @@ export function Footer() {
       </Container>
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-[410px] -left-1 h-[76px] w-[450px] lg:top-[363.85px] lg:-left-[30px] lg:h-[251.857px] lg:w-[1500px]"
+        // Full-bleed watermark sized in vw (Figma px / frame width) and anchored to the footer
+        // bottom, so it keeps the design's proportions on any screen width.
+        className="pointer-events-none absolute -bottom-[6.667vw] -left-[0.256vw] h-[19.49vw] w-[115.38vw] lg:-bottom-[6.647vw] lg:-left-[2.083vw] lg:h-[17.49vw] lg:w-[104.17vw]"
       >
         <span className="absolute inset-[16.52%_79.25%_5.26%_0]">
-          <Image src={brand.footerMark} alt="" fill sizes="320px" className="max-w-none" />
+          <Image src={brand.footerMark} alt="" fill sizes="25vw" className="max-w-none" />
         </span>
         <span className="absolute inset-[0_0_-18.98%_23.18%]">
-          <Image src={brand.footerWordmark} alt="" fill sizes="1200px" className="max-w-none" />
+          <Image src={brand.footerWordmark} alt="" fill sizes="85vw" className="max-w-none" />
         </span>
       </div>
     </footer>

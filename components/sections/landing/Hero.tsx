@@ -18,7 +18,7 @@ export function Hero() {
   return (
     <section aria-labelledby="hero-title" className="pt-9 lg:pt-22">
       <Container className="flex flex-col items-center text-center">
-        <h1 id="hero-title" className="text-ink">
+        <h1 id="hero-title" className="text-ink" data-aos="fade-up">
           <span className="sr-only">Personal finance, made easier</span>
           {/* Mobile: three lines */}
           <span aria-hidden="true" className="flex flex-col items-center lg:hidden">
@@ -50,12 +50,12 @@ export function Hero() {
           </span>
         </h1>
 
-        <p className="mt-4 max-w-[343px] text-lg leading-6 text-muted lg:mt-6 lg:max-w-[543px] lg:text-xl lg:leading-7">
+        <p data-aos="fade-up" data-aos-delay="100" className="mt-4 max-w-[343px] text-lg leading-6 text-muted lg:mt-6 lg:max-w-[543px] lg:text-xl lg:leading-7">
           <span className="lg:hidden">{hero.descriptionMobile}</span>
           <span className="hidden lg:inline">{hero.description}</span>
         </p>
 
-        <div className="mt-6 flex w-full flex-col gap-2.5 lg:mt-9 lg:w-auto lg:flex-row">
+        <div data-aos="fade-up" data-aos-delay="200" className="mt-6 flex w-full flex-col gap-2.5 lg:mt-9 lg:w-auto lg:flex-row">
           <Button href="#waitlist">{hero.primaryCta}</Button>
           <Button href="#features" variant="secondary">
             {hero.secondaryCta}
@@ -65,7 +65,7 @@ export function Hero() {
       </Container>
 
       {/* Product panel rising out of the hero */}
-      <div className="mx-3 mt-7 overflow-hidden rounded-t-[28px] bg-surface-subtle lg:mx-auto lg:mt-16 lg:max-w-[1360px] lg:rounded-t-[40px]">
+      <div data-aos="fade-up" data-aos-delay="300" data-aos-offset="0" className="mx-3 mt-7 overflow-hidden rounded-t-[28px] bg-surface-subtle lg:mx-auto lg:mt-16 lg:max-w-[1360px] lg:rounded-t-[40px]">
         {/* Mobile: single phone */}
         <div className="flex justify-center pt-6 lg:hidden">
           <PhoneMockup
