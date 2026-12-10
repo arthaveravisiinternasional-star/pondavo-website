@@ -1,5 +1,6 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Google_Sans } from "next/font/google";
+import { site } from "@/lib/site";
 import "./globals.css";
 
 const googleSans = Google_Sans({
@@ -12,10 +13,31 @@ const googleSans = Google_Sans({
   fallback: ["system-ui", "sans-serif"],
 });
 
+// Icons, apple-icon, opengraph-image and manifest come from file conventions in app/.
 export const metadata: Metadata = {
-  title: "Pondavo — Personal finance, made easier",
-  description:
-    "Track your spending, stay on budget and save for your goals. One simple app for iOS and Android, free during beta.",
+  metadataBase: new URL(site.url),
+  title: site.title,
+  description: site.description,
+  applicationName: site.name,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: site.name,
+    title: site.title,
+    description: site.description,
+    locale: site.locale,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: site.title,
+    description: site.description,
+  },
+  appleWebApp: { title: site.name },
+};
+
+export const viewport: Viewport = {
+  themeColor: site.themeColor,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

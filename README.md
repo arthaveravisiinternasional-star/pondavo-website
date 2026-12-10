@@ -22,6 +22,12 @@ components/sections/landing/   one file per landing section
 lib/content/landing.ts         all copy and data
 styles/tokens.css              design tokens (@theme)
 public/assets/                 assets exported from Figma
+app/icon.svg, favicon.ico,     favicon + app icons (Figma Logo Kit, white-on-primary)
+  apple-icon.png, public/icons/
+app/opengraph-image.png        social share image (1200x630)
+app/manifest.ts, robots.ts,    web manifest, robots.txt, sitemap.xml (static)
+  sitemap.ts
+lib/site.ts                    site name, description, URL used by all metadata
 ```
 
 `components/ui`, `components/mockups`, `lib` and `styles` are kept free of Next.js APIs
@@ -52,6 +58,10 @@ Or connect the GitHub repository in the Cloudflare dashboard
 | Build command    | `npm run build`       |
 | Deploy command   | `npx wrangler deploy` |
 | Production branch| `main`                |
+| Build variable   | `NEXT_PUBLIC_SITE_URL` = production origin, e.g. `https://pondavo.com` |
+
+`NEXT_PUBLIC_SITE_URL` is baked in at build time and makes the Open Graph image, canonical
+URL, `robots.txt` and `sitemap.xml` absolute. Without it they point at `http://localhost:3000`.
 
 Static export limits: no server actions, route handlers, rewrites, redirects, headers in
 `next.config`, image optimization, or Cache Components. Move to a server adapter
