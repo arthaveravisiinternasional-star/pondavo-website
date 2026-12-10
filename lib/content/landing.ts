@@ -164,7 +164,7 @@ export const faq = {
       answer: "We'll share language support details with waitlist members before launch.",
     },
   ] as Array<{ question: string; answer: string }>,
-  contact: "Still have questions? Write to hello@pondavo.example",
+  contact: { lead: "Still have questions? Write to", email: "hello@pondavo.com" },
 };
 
 export const finalCta = {
@@ -192,7 +192,7 @@ export const footer = {
     {
       title: "Contact",
       links: [
-        { label: "hello@pondavo.example", href: "mailto:hello@pondavo.example" },
+        { label: "hello@pondavo.com", href: "mailto:hello@pondavo.com" },
         { label: "Join the waitlist", href: "#waitlist", desktopOnly: true },
       ],
     },

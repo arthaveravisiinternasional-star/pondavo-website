@@ -1,8 +1,9 @@
+import type { HTMLAttributes } from "react";
 import { cn } from "@/lib/utils";
 
 export type IconGlyph = { src: string; className: string };
 
-type IconCircleProps = {
+type IconCircleProps = Omit<HTMLAttributes<HTMLSpanElement>, "children"> & {
   /** Tailwind background utility, e.g. `bg-cat-food` */
   bgClass: string;
   glyphs: IconGlyph[];
@@ -11,10 +12,11 @@ type IconCircleProps = {
 };
 
 /** Round category icon: coloured disc + white glyph(s) positioned inside a 24x24 box. */
-export function IconCircle({ bgClass, glyphs, className }: IconCircleProps) {
+export function IconCircle({ bgClass, glyphs, className, ...rest }: IconCircleProps) {
   return (
     <span
       aria-hidden="true"
+      {...rest}
       className={cn("relative inline-block shrink-0 rounded-full", bgClass, className)}
     >
       <span className="absolute inset-[18.75%] block">
